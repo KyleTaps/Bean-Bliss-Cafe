@@ -1,0 +1,4 @@
+coffee.db
+__pycache__/
+instance/
+.env

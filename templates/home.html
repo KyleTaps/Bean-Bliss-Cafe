@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-4xl font-extrabold text-gray-900 mb-6">Welcome to Your Coffee Dashboard, {{ session.user_name }}!</h1>
+    <p class="text-xl text-gray-600 mb-10">The main landing page; highlights promotions and best-sellers.</p>
+
+    <!-- Promotions Section -->
+    <div class="mb-12">
+        <h2 class="text-3xl font-bold text-[#795548] mb-6 border-b pb-2">☕ Current Promotions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for promo in promotions %}
+            <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500 hover:shadow-xl transition duration-300">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-2">{{ promo.title }}</h3>
+                <p class="text-gray-600">{{ promo.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Best Sellers Section -->
+    <div>
+        <h2 class="text-3xl font-bold text-[#795548] mb-6 border-b pb-2">⭐ Our Best Sellers</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Simulated Best Seller Cards -->
+            <div class="bg-white p-6 rounded-xl shadow-lg transition duration-300 hover:ring-2 hover:ring-blue-500">
+                <img src="https://placehold.co/300x200/5d4037/FFFFFF?text=Light+Roast" alt="Product Image" class="w-full h-40 object-cover rounded-lg mb-4">
+                <h3 class="text-xl font-semibold text-gray-800">Ethiopian Yirgacheffe</h3>
+                <p class="text-gray-500 text-sm mb-3">Light Roast, Floral Notes</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-bold text-green-600">$18.99</span>
+                    <a href="{{ url_for('shop_coffee') }}" class="bg-[#A16A49] hover:bg-[#8e5c3e] text-white py-2 px-4 rounded-lg text-sm font-semibold transition duration-300">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg transition duration-300 hover:ring-2 hover:ring-blue-500">
+                <img src="https://placehold.co/300x200/795548/FFFFFF?text=Medium+Blend" alt="Product Image" class="w-full h-40 object-cover rounded-lg mb-4">
+                <h3 class="text-xl font-semibold text-gray-800">House Blend Classic</h3>
+                <p class="text-gray-500 text-sm mb-3">Medium Roast, Balanced Flavor</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-bold text-green-600">$15.50</span>
+                    <a href="{{ url_for('shop_coffee') }}" class="bg-[#A16A49] hover:bg-[#8e5c3e] text-white py-2 px-4 rounded-lg text-sm font-semibold transition duration-300">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg transition duration-300 hover:ring-2 hover:ring-blue-500">
+                <img src="https://placehold.co/300x200/3e2723/FFFFFF?text=Dark+Roast" alt="Product Image" class="w-full h-40 object-cover rounded-lg mb-4">
+                <h3 class="text-xl font-semibold text-gray-800">Dark Sumatra</h3>
+                <p class="text-gray-500 text-sm mb-3">Dark Roast, Bold & Earthy</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-bold text-green-600">$17.25</span>
+                    <a href="{{ url_for('shop_coffee') }}" class="bg-[#A16A49] hover:bg-[#8e5c3e] text-white py-2 px-4 rounded-lg text-sm font-semibold transition duration-300">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Fresh Drinks Menu{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-4xl font-extrabold text-gray-900 mb-6 text-center">Daily & Seasonal Drink Specials</h1>
+    <p class="text-xl text-gray-600 mb-10 text-center">See what's brewing fresh today at the café counter.</p>
+
+    <div class="space-y-8">
+        {% set seasonal_count = menu_items | selectattr('seasonal') | list | length %}
+
+        <!-- Seasonal Drinks -->
+        {% if seasonal_count > 0 %}
+        <div class="bg-white p-8 rounded-xl shadow-2xl border-t-8 border-red-500">
+            <h2 class="text-3xl font-bold text-red-600 mb-6 flex items-center">
+                <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                Seasonal Delights
+            </h2>
+            <div class="divide-y divide-gray-200">
+                {% for item in menu_items %}
+                    {% if item.seasonal %}
+                    <div class="py-4 flex justify-between items-center hover:bg-red-50 transition duration-150 rounded-md px-2">
+                        <div>
+                            <p class="text-xl font-semibold text-gray-800">{{ item.name }}</p>
+                            <p class="text-gray-500 text-sm">{{ item.desc }}</p>
+                        </div>
+                        <span class="text-2xl font-bold text-red-600">${{ "%.2f" | format(item.price) }}</span>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Year-Round Classics -->
+        <div class="bg-white p-8 rounded-xl shadow-2xl border-t-8 border-blue-500">
+            <h2 class="text-3xl font-bold text-blue-600 mb-6 flex items-center">
+                <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                Year-Round Classics
+            </h2>
+            <div class="divide-y divide-gray-200">
+                {% for item in menu_items %}
+                    {% if not item.seasonal %}
+                    <div class="py-4 flex justify-between items-center hover:bg-blue-50 transition duration-150 rounded-md px-2">
+                        <div>
+                            <p class="text-xl font-semibold text-gray-800">{{ item.name }}</p>
+                            <p class="text-gray-500 text-sm">{{ item.desc }}</p>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-600">${{ "%.2f" | format(item.price) }}</span>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-12 text-center">
+        <p class="text-gray-500">Available in Small, Medium, and Large sizes. Ask your barista for our non-dairy options!</p>
+    </div>
+</div>
+{% endblock %}

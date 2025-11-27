@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bean Bliss Café{% endblock %}</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons (e.g., cart) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F4F0; /* Off-white, coffee-friendly background */
+        }
+        .hero-bg {
+            background-image: url('{{ url_for('static', filename='RonbellGwapo.jpg') }}');
+            background-size: cover;
+            background-position: center;
+            /* Optional: Ensure the image is darkened slightly so text remains readable */
+            filter: brightness(85%);
+        }
+        .flash-success { background-color: #d1e7dd; color: #0f5132; }
+        .flash-danger { background-color: #f8d7da; color: #842029; }
+        .flash-warning { background-color: #fff3cd; color: #664d03; }
+        .flash-info { background-color: #cff4fc; color: #055160; }
+    </style>
+</head>
+<body>
+    <header class="bg-[#795548] shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo/Brand -->
+                <a href="{{ url_for('home') if session.get('user_id') else url_for('index') }}" class="flex-shrink-0 text-white text-2xl font-bold tracking-wider">
+                    Bean Bliss <i class="fas fa-mug-hot ml-1"></i>
+                </a>
+
+                <!-- Main Navigation Links -->
+                <div class="flex items-center">
+                    {% if session.get('user_id') %}
+                        <div class="hidden md:block">
+                            <a href="{{ url_for('home') }}" class="text-gray-200 hover:bg-[#A16A49] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Home</a>
+                            <a href="{{ url_for('shop_coffee') }}" class="text-gray-200 hover:bg-[#A16A49] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Shop Coffee</a>
+                            <a href="{{ url_for('menu_drinks') }}" class="text-gray-200 hover:bg-[#A16A49] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Drinks Menu</a>
+                            <a href="{{ url_for('track_order') }}" class="text-gray-200 hover:bg-[#A16A49] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Track Order</a>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('index') }}" class="text-gray-200 hover:bg-[#A16A49] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Home / Auth</a>
+                        <a href="{{ url_for('about') }}" class="text-gray-200 hover:bg-[#A16A49] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">About Us</a>
+                    {% endif %}
+                </div>
+
+                <!-- User/Cart Actions -->
+                <div class="flex items-center space-x-4">
+                    {% if session.get('user_id') %}
+                        <!-- Cart Link with Count -->
+                        <a href="{{ url_for('view_cart') }}" class="relative text-gray-200 hover:text-white transition duration-150">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+
+                            <!-- FIX: Use a loop to calculate cart count safely in Jinja -->
+                            {% set cart_count = 0 %}
+                            {% for item in session.get('cart', []) %}
+                                {% set cart_count = cart_count + item.qty %}
+                            {% endfor %}
+
+                            {% if cart_count > 0 %}
+                                <span class="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center ring-2 ring-[#795548]">{{ cart_count }}</span>
+                            {% endif %}
+                        </a>
+
+                        <span class="text-gray-200 text-sm hidden sm:inline">Hi, {{ session.user_name }}</span>
+                        <a href="{{ url_for('logout') }}" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium transition duration-150 shadow-md">
+                            Logout
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('index') }}" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium transition duration-150 shadow-md">
+                            Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Flash Messages -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-{{ category }} p-3 rounded-lg mb-3 shadow-md border border-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Content Block -->
+    <main class="min-h-[80vh]">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-[#3e2723] text-white mt-12 py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            &copy; 2023 Bean Bliss Café. All rights reserved. | Crafted with <i class="fas fa-heart text-red-400"></i>
+        </div>
+    </footer>
+</body>
+</html>

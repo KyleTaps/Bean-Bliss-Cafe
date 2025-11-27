@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Track Order{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white p-8 rounded-xl shadow-2xl">
+        <h1 class="text-3xl font-extrabold text-gray-900 mb-4 text-center">Track Your Bean Bliss Order</h1>
+        <p class="text-gray-600 mb-6 text-center">Input your order number below to check its real-time status.</p>
+
+        <!-- Order Tracking Form -->
+        <form method="POST" action="{{ url_for('track_order') }}" class="space-y-4">
+            <div>
+                <label for="order_id" class="block text-sm font-medium text-gray-700">Order Number</label>
+                <input type="text" name="order_id" id="order_id" value="{{ order_id or '' }}" required placeholder="e.g., 100456" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-lg">
+            </div>
+            <button type="submit" class="w-full bg-[#795548] hover:bg-[#5d4037] text-white font-semibold py-2 rounded-lg transition duration-300 flex items-center justify-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                Check Status
+            </button>
+        </form>
+
+        <!-- Tracking Status Display -->
+        {% if status %}
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Status for Order #{{ status.id }}</h2>
+
+                {% if status.stage == 'Error' %}
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative">
+                        <p class="font-bold">Tracking Error</p>
+                        <p class="text-sm">{{ status.message }}</p>
+                    </div>
+                {% else %}
+                    <!-- Progress Bar (Simulated) -->
+                    {% set width = {'Confirmed': '33%', 'Brewing': '66%', 'Final Stage': '100%'}.get(status.stage, '10%') %}
+                    {% set color = {'Confirmed': 'bg-yellow-500', 'Brewing': 'bg-blue-500', 'Final Stage': 'bg-green-500'}.get(status.stage, 'bg-gray-400') %}
+
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                        <div class="h-2.5 rounded-full {{ color }} transition-all duration-500" style="width: {{ width }}"></div>
+                    </div>
+
+                    <p class="text-sm font-semibold text-gray-500">Current Stage:</p>
+                    <p class="text-3xl font-extrabold text-gray-900 mb-4">{{ status.stage }}</p>
+
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <p class="text-blue-700 font-medium">{{ status.message }}</p>
+                        <!-- FIX: Replaced Jinja call with a span to be populated by JS -->
+                        <p class="text-xs text-blue-500 mt-1">Last Updated: <span id="update-time"></span></p>
+                    </div>
+
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Simple script to format date for tracking
+    function updateTime() {
+        const timeSpan = document.getElementById('update-time');
+        if (timeSpan) {
+            // Get the current time in H:MM AM/PM format
+            timeSpan.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+    }
+
+    // Call it immediately after the page is loaded (when status is present)
+    document.addEventListener('DOMContentLoaded', updateTime);
+</script>
+{% endblock %}
